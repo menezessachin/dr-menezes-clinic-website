@@ -520,37 +520,4 @@ window.CLINIC_DATA = {
       body: 'Call or message on WhatsApp between 8:00 AM and 7:00 PM (Mon – Sat) to check fasting rules, reserve a morning home draw, or receive verified PDF reports.',
     },
   ],
-
-  assistantQuickQuestions: [
-    {
-      id: 'q-hours',
-      label: 'When are you open?',
-      answer:
-        'We are open Monday to Saturday, 8:00 AM to 7:00 PM (closed on Sundays). Fasting blood collection is best done between 8:00 AM and 10:30 AM. For early morning home collection (starting 7:30 AM), please call us the evening before.',
-    },
-    {
-      id: 'q-home',
-      label: 'How do I book an appointment?',
-      answer:
-        'To book a clinic visit, FNAC consultation, or home sample collection across Mahim, Dadar, Matunga, and Bandra West, please call our reception desk directly using any Book Appointment button on this page.',
-    },
-    {
-      id: 'q-fasting',
-      label: 'Which tests require fasting?',
-      answer:
-        'Fasting Blood Sugar (8–10 hrs), Complete Lipid Profile (10–12 hrs), and Iron Studies (8–10 hrs) require overnight fasting. Plain water is encouraged! Tests like CBC, HbA1c, Thyroid (TSH), Kidney Function, Vitamin D/B12, and FNAC do not require fasting.',
-    },
-    {
-      id: 'q-location',
-      label: 'Where in Mahim West are you located?',
-      answer:
-        'Shop No. C/1, Garden Colony, Soonawala Agiary Marg, Behind Canossa High School, Mahim West, Mumbai – 400016 — about 5 minutes from Mahim Junction and just off Lady Jamshedji Road.',
-    },
-    {
-      id: 'q-reports',
-      label: 'When will my report be ready?',
-      answer:
-        'Most routine blood and urine tests (CBC, Sugar, Lipid, LFT, KFT, Thyroid) are ready the same evening after verification by Dr. Menezes. FNAC takes 24–48 hours, and Histopathology biopsies take 3–5 working days.',
-    },
-  ],
 };

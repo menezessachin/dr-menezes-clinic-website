@@ -31,13 +31,6 @@
     trustGrid: document.getElementById('trust-grid'),
     prepAccordion: document.getElementById('prep-accordion'),
     printPrepBtn: document.getElementById('print-prep-btn'),
-    assistantLauncher: document.getElementById('assistant-launcher'),
-    assistantPanel: document.getElementById('assistant-panel'),
-    assistantClose: document.getElementById('assistant-close'),
-    assistantMessages: document.getElementById('assistant-messages'),
-    assistantChips: document.getElementById('assistant-chips'),
-    assistantForm: document.getElementById('assistant-form'),
-    assistantInput: document.getElementById('assistant-input'),
     copyAddressBtn: document.getElementById('copy-address-btn'),
     toast: document.getElementById('toast'),
     currentYear: document.getElementById('current-year'),
@@ -485,136 +478,6 @@
   }
 
   /* --------------------------------------------------------------------------
-     On-Site Lab Desk Assistant
-     -------------------------------------------------------------------------- */
-
-  function answerLabQuery(rawQuery) {
-    const q = rawQuery.trim().toLowerCase();
-    if (!q) return null;
-
-    if (/(sunday|open|hour|timing|time|close|schedule)/.test(q)) {
-      return DATA.assistantQuickQuestions.find((x) => x.id === 'q-hours')?.answer;
-    }
-    if (/(book|appointment|home|collect|visit|dadar|bandra|matunga|mahim east)/.test(q)) {
-      return DATA.assistantQuickQuestions.find((x) => x.id === 'q-home')?.answer;
-    }
-    if (/(address|where|location|map|canossa|garden colony|soonawala|direction)/.test(q)) {
-      return DATA.assistantQuickQuestions.find((x) => x.id === 'q-location')?.answer;
-    }
-    if (/(report|turnaround|ready|pdf|result)/.test(q)) {
-      return DATA.assistantQuickQuestions.find((x) => x.id === 'q-reports')?.answer;
-    }
-
-    const matchedTests = DATA.tests.filter((t) => {
-      const hay = `${t.name} ${t.code} ${t.category} ${t.keywords}`.toLowerCase();
-      return q
-        .split(/\s+/)
-        .filter(
-          (word) =>
-            word.length >= 2 &&
-            !['for', 'test', 'tests', 'need', 'fasting', 'fast', 'what', 'how', 'do', 'does', 'is', 'the', 'can', 'you'].includes(word)
-        )
-        .some((word) => hay.includes(word));
-    });
-
-    if (matchedTests.length > 0) {
-      const top = matchedTests.slice(0, 2);
-      const details = top
-        .map(
-          (t) =>
-            `${t.name} (${t.category}): Fasting — ${t.fasting}; Sample — ${t.sample}; Report time — ${t.turnaround}.`
-        )
-        .join(' ');
-      return `${details} To book this test, please call ${DATA.clinic.phoneDisplay}.`;
-    }
-
-    if (/(fast|empty stomach|water|tea|coffee|medicine|tablet)/.test(q)) {
-      return DATA.assistantQuickQuestions.find((x) => x.id === 'q-fasting')?.answer;
-    }
-
-    if (/(doctor|wilson|menezes|qualification|experience|mmc|tnmc|rank)/.test(q)) {
-      return `Dr. Wilson Menezes completed his M.D. (Pathology) from Topiwala National Medical College, Mumbai in 1985 (Ranked 1st in Mumbai University; MMC Reg. No. 49541) and has practised in Mahim West for over 40 years.`;
-    }
-
-    return `I answer based on our clinic information here, and may not have details for every specialised query. Please call ${DATA.clinic.phoneDisplay} (Mon – Sat, 8:00 AM – 7:00 PM) and our reception desk will help right away.`;
-  }
-
-  function initLabAssistant() {
-    if (!els.assistantLauncher || !els.assistantPanel) return;
-
-    function appendMessage(text, role) {
-      if (!els.assistantMessages) return;
-      const div = document.createElement('div');
-      div.className = `assistant-msg assistant-msg--${role}`;
-      div.textContent = text;
-      els.assistantMessages.appendChild(div);
-      els.assistantMessages.scrollTop = els.assistantMessages.scrollHeight;
-    }
-
-    if (els.assistantChips && Array.isArray(DATA.assistantQuickQuestions)) {
-      els.assistantChips.innerHTML = DATA.assistantQuickQuestions
-        .map(
-          (item) => `
-            <button
-              type="button"
-              class="assistant-chip"
-              id="assistant-${escapeHtml(item.id)}"
-              data-faq-id="${escapeHtml(item.id)}"
-            >
-              ${escapeHtml(item.label)}
-            </button>
-          `
-        )
-        .join('');
-    }
-
-    function toggleAssistant(forceState) {
-      const willOpen =
-        typeof forceState === 'boolean'
-          ? forceState
-          : !els.assistantPanel.classList.contains('is-open');
-      els.assistantPanel.hidden = !willOpen;
-      els.assistantPanel.classList.toggle('is-open', willOpen);
-      els.assistantLauncher.setAttribute('aria-expanded', String(willOpen));
-      if (willOpen) {
-        els.assistantInput?.focus();
-      }
-    }
-
-    els.assistantLauncher.addEventListener('click', () => toggleAssistant());
-    els.assistantClose?.addEventListener('click', () => {
-      toggleAssistant(false);
-      els.assistantLauncher.focus();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && els.assistantPanel.classList.contains('is-open')) {
-        toggleAssistant(false);
-        els.assistantLauncher.focus();
-      }
-    });
-
-    els.assistantChips?.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-faq-id]');
-      if (!btn) return;
-      const faq = DATA.assistantQuickQuestions.find((f) => f.id === btn.getAttribute('data-faq-id'));
-      if (!faq) return;
-      appendMessage(faq.label, 'user');
-      appendMessage(faq.answer, 'bot');
-    });
-
-    els.assistantForm?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const val = els.assistantInput?.value.trim();
-      if (!val) return;
-      appendMessage(val, 'user');
-      const reply = answerLabQuery(val);
-      if (reply) appendMessage(reply, 'bot');
-      els.assistantInput.value = '';
-    });
-  }
-
-  /* --------------------------------------------------------------------------
      Location Copy Address & Scroll Reveal
      -------------------------------------------------------------------------- */
 
@@ -672,7 +535,6 @@
     initWhyTrust();
     initPrepGuide();
     initLocationHelpers();
-    initLabAssistant();
     initScrollReveal();
   }
 
