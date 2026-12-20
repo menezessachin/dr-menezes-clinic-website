@@ -5,7 +5,7 @@
 
 window.CLINIC_DATA = {
   name: 'Dr. Wilson Pathology Lab',
-  doctorName: 'Dr. Wilson Reginald Menezes',
+  doctorName: 'Dr. Wilson Menezes',
   qualification: 'M.D. (Pathology), Topiwala National Medical College (TNMC), Mumbai (1985)',
   experienceSummary: 'Over 35 years of pathology practice in Mahim, Mumbai',
 
