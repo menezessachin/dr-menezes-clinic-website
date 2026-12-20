@@ -64,7 +64,7 @@
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Simple Sticky Header -->
+  <!-- Sticky Header -->
   <header class="site-header" id="site-header">
     <div class="container header__inner">
       <a href="#top" class="brand" id="brand-home-link">
@@ -75,12 +75,12 @@
       <nav class="header__nav" aria-label="Primary navigation">
         <a href="#hours" class="nav-link" id="nav-hours">Timings</a>
         <a href="#location" class="nav-link" id="nav-location">Address</a>
-        <a href="#about" class="nav-link" id="nav-about">About Doctor</a>
+        <a href="#about" class="nav-link" id="nav-about">About</a>
         <a href="tel:+918080365359" class="btn btn--navy btn--sm" id="header-call-btn" data-call-link>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z" />
           </svg>
-          Call Now
+          Call Lab
         </a>
       </nav>
     </div>
@@ -91,13 +91,11 @@
     <section class="hero" id="top" aria-labelledby="hero-heading">
       <div class="container">
         <div class="hero__card">
-          <span class="hero__kicker">Garden Colony, Mahim, Mumbai</span>
           <h1 class="hero__title" id="hero-heading">
             Dr. Wilson Pathology Lab
           </h1>
           <p class="hero__lead">
-            Led by <strong>Dr. Wilson Menezes</strong> (M.D. Pathology) with over
-            35 years of trusted practice in Mahim.
+            <strong>Dr. Wilson Menezes</strong>, M.D. (Pathology) · Garden Colony, Mahim, Mumbai
           </p>
 
           <div class="hero__actions">
@@ -126,33 +124,6 @@
             to message us directly or send a photo of your recommended tests.
           </p>
         </div>
-
-        <!-- Quick Glance Info -->
-        <div class="quick-strip" aria-label="Quick clinic information">
-          <div class="quick-item">
-            <span class="quick-item__label">Opening Hours</span>
-            <p class="quick-item__value tabular-nums">Mon – Sat<br /><span class="nowrap">8:00 AM – 7:00 PM</span></p>
-            <a href="#hours" class="quick-item__link">See full timings</a>
-          </div>
-
-          <div class="quick-item">
-            <span class="quick-item__label">Clinic Address</span>
-            <p class="quick-item__value">C/1, Garden Colony, Mahim, Mumbai</p>
-            <a href="#location" class="quick-item__link">View map &amp; directions</a>
-          </div>
-
-          <div class="quick-item">
-            <span class="quick-item__label">Phone &amp; WhatsApp</span>
-            <p class="quick-item__value tabular-nums" data-phone-text>+91 80803 65359</p>
-            <a
-              href="https://wa.me/918080365359?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20Dr.%20Wilson%20Pathology%20Lab."
-              class="quick-item__link"
-              data-whatsapp-link
-            >
-              Message on WhatsApp
-            </a>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -165,17 +136,17 @@
 
         <div class="hours-card">
           <div class="status-pill is-open" id="live-status-badge" aria-live="polite">
-            Open Monday to Saturday · 8:00 AM – 7:00 PM
+            Open Monday – Saturday · 8:00 AM – 7:00 PM
           </div>
 
           <div class="hours-list">
             <div class="hours-row">
-              <span class="hours-row__day">Monday – Saturday</span>
-              <span class="hours-row__time tabular-nums">8:00 AM – 7:00 PM</span>
+              <span class="hours-row__day" data-hours-days>Monday – Saturday</span>
+              <span class="hours-row__time tabular-nums" data-hours-time>8:00 AM – 7:00 PM</span>
             </div>
             <div class="hours-row">
-              <span class="hours-row__day">Sunday</span>
-              <span class="hours-row__time hours-row__time--closed">Closed</span>
+              <span class="hours-row__day" data-sunday-label>Sunday</span>
+              <span class="hours-row__time hours-row__time--closed" data-sunday-status>Closed</span>
             </div>
           </div>
 
@@ -191,16 +162,13 @@
     <section class="section section--tint" id="location" aria-labelledby="location-heading">
       <div class="container">
         <div class="section__header">
-          <h2 class="section__title" id="location-heading">Clinic Address &amp; Directions</h2>
-          <p class="section__subtitle">
-            Located in Garden Colony, Mahim, Mumbai.
-          </p>
+          <h2 class="section__title" id="location-heading">Address &amp; Directions</h2>
         </div>
 
         <div class="location-grid">
           <div class="address-card">
             <div>
-              <span class="address-card__label">Full Address</span>
+              <span class="address-card__label">Lab Address</span>
               <address class="address-card__lines">
                 <strong>Dr. Wilson Pathology Lab</strong>
                 C/1, Garden Colony,<br />
@@ -209,7 +177,7 @@
               </address>
 
               <div class="address-card__phone">
-                <span class="address-card__label">Phone Number</span>
+                <span class="address-card__label">Phone &amp; WhatsApp</span>
                 <a
                   href="tel:+918080365359"
                   class="phone-link-large tabular-nums"
@@ -229,6 +197,7 @@
                 rel="noopener noreferrer"
                 class="btn btn--navy"
                 id="open-google-maps-btn"
+                data-maps-link
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M12 21s-7-5.686-7-11a7 7 0 1 1 14 0c0 5.314-7 11-7 11Z" />
@@ -251,23 +220,12 @@
               referrerpolicy="no-referrer-when-downgrade"
               src="https://maps.google.com/maps?q=C/1,+Garden+Colony,+Sukhawale+Waghre+Road,+Mahim,+Mumbai+400016&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
             ></iframe>
-            <div class="map-card__footer">
-              <span><strong>Garden Colony</strong>, Mahim, Mumbai 400016</span>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=C%2F1,+Garden+Colony,+Sukhawale+Waghre+Road,+Mahim,+Mumbai+400016"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="map-card__link"
-              >
-                Get Directions &rarr;
-              </a>
-            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- About the Doctor (Confirmed Facts Only) -->
+    <!-- About the Pathologist (Confirmed Facts Only) -->
     <section class="section" id="about" aria-labelledby="about-heading">
       <div class="container">
         <div class="doctor-card">
@@ -286,56 +244,20 @@
             <div>
               <dt class="doctor-fact__label">Experience</dt>
               <dd class="doctor-fact__value">
-                Over 35 years of pathology practice in Mahim, Mumbai
+                Over 35 years of practice in Mahim, Mumbai
               </dd>
             </div>
           </dl>
-
-          <p class="doctor-card__cta-text">
-            Have recommended tests or want to book an appointment? Message us on WhatsApp or call the lab directly.
-          </p>
-
-          <div class="doctor-card__actions">
-            <a
-              href="https://wa.me/918080365359?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20Dr.%20Wilson%20Pathology%20Lab."
-              class="btn btn--whatsapp"
-              id="about-book-whatsapp-btn"
-              data-whatsapp-link
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
-              </svg>
-              Book on WhatsApp
-            </a>
-
-            <a href="tel:+918080365359" class="btn btn--light" id="about-call-btn" data-call-link>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z" />
-              </svg>
-              Call Clinic
-            </a>
-          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Clean Footer -->
+  <!-- Minimal Footer -->
   <footer class="site-footer">
-    <div class="container footer__inner">
-      <div>
-        <p class="footer__name">Dr. Wilson Pathology Lab</p>
-        <p class="footer__text">
-          C/1, Garden Colony, Sukhawale Waghre Road, Mahim, Mumbai 400016<br />
-          Phone / WhatsApp:
-          <a href="tel:+918080365359" class="tabular-nums" style="font-weight:700; color:var(--navy); text-decoration:underline;" data-call-link data-phone-text>
-            +91 80803 65359
-          </a>
-          · Mon – Sat, 8:00 AM – 7:00 PM
-        </p>
-      </div>
+    <div class="container">
       <p class="footer__copy">
-        &copy; <span id="current-year">2026</span> Dr. Wilson Pathology Lab, Mahim, Mumbai.
+        &copy; <span id="current-year">2026</span> Dr. Wilson Pathology Lab · Mahim, Mumbai
       </p>
     </div>
   </footer>
@@ -357,7 +279,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
         <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
       </svg>
-      WhatsApp Book
+      Book on WhatsApp
     </a>
   </div>
 

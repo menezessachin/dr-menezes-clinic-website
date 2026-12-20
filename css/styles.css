@@ -95,10 +95,6 @@ button {
   font-variant-numeric: tabular-nums;
 }
 
-.nowrap {
-  white-space: nowrap;
-}
-
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -257,7 +253,7 @@ button {
 }
 
 /* ==========================================================================
-   Hero Section — Clean, Immediate, Zero Clutter
+   Hero Section — Clean, Immediate, Zero Repetition
    ========================================================================== */
 
 .hero {
@@ -270,14 +266,6 @@ button {
   max-width: 780px;
 }
 
-.hero__kicker {
-  display: block;
-  font-size: 1.0625rem;
-  font-weight: 700;
-  color: var(--navy);
-  margin-bottom: 0.65rem;
-}
-
 .hero__title {
   font-family: var(--font-serif);
   font-size: clamp(2.25rem, 6.2vw, 3.35rem);
@@ -285,15 +273,18 @@ button {
   line-height: 1.12;
   letter-spacing: -0.02em;
   color: var(--ink);
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 .hero__lead {
   font-size: clamp(1.1875rem, 2.5vw, 1.32rem);
   line-height: 1.6;
   color: var(--ink-muted);
-  max-width: 38ch;
   margin-bottom: 1.75rem;
+}
+
+.hero__lead strong {
+  color: var(--ink);
 }
 
 .hero__actions {
@@ -312,53 +303,12 @@ button {
   color: var(--ink);
 }
 
-/* Quick Glance Strip */
-.quick-strip {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.9rem;
-  margin-top: 2rem;
-}
-
-.quick-item {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 1.15rem 1.3rem;
-  box-shadow: var(--shadow-card);
-}
-
-.quick-item__label {
-  display: block;
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--navy);
-  margin-bottom: 0.25rem;
-}
-
-.quick-item__value {
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--ink);
-  line-height: 1.45;
-}
-
-.quick-item__link {
-  display: inline-block;
-  margin-top: 0.35rem;
-  font-size: 1.02rem;
-  font-weight: 700;
-  color: var(--navy);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
 /* ==========================================================================
    Content Sections
    ========================================================================== */
 
 .section {
-  padding: 2.75rem 0;
+  padding: 2.5rem 0;
   scroll-margin-top: 84px;
 }
 
@@ -369,7 +319,7 @@ button {
 }
 
 .section__header {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.35rem;
 }
 
 .section__title {
@@ -379,13 +329,6 @@ button {
   line-height: 1.18;
   letter-spacing: -0.015em;
   color: var(--ink);
-  margin-bottom: 0.45rem;
-}
-
-.section__subtitle {
-  font-size: 1.15rem;
-  color: var(--ink-muted);
-  max-width: 48ch;
 }
 
 /* ==========================================================================
@@ -489,25 +432,26 @@ button {
 
 .address-card__lines {
   font-style: normal;
-  font-size: 1.25rem;
+  font-size: 1.22rem;
   line-height: 1.6;
   color: var(--ink);
 }
 
 .address-card__lines strong {
   display: block;
-  font-size: 1.3rem;
+  font-size: 1.28rem;
   margin-bottom: 0.25rem;
 }
 
 .address-card__phone {
+  margin-top: 1.25rem;
   padding-top: 1.15rem;
   border-top: 1px solid var(--border);
 }
 
 .phone-link-large {
   display: inline-block;
-  font-size: 1.4rem;
+  font-size: 1.38rem;
   font-weight: 700;
   color: var(--navy);
   text-decoration: underline;
@@ -518,6 +462,10 @@ button {
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
+}
+
+.address-card__actions .btn {
+  width: 100%;
 }
 
 .map-card {
@@ -532,32 +480,13 @@ button {
 
 .map-card iframe {
   width: 100%;
-  height: 320px;
+  height: 340px;
   border: 0;
   display: block;
 }
 
-.map-card__footer {
-  padding: 1rem 1.25rem;
-  background-color: #ffffff;
-  border-top: 1px solid var(--border);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  font-size: 1.02rem;
-}
-
-.map-card__link {
-  font-weight: 700;
-  color: var(--navy);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
 /* ==========================================================================
-   About Doctor Section (Factual, Calm Navy Card)
+   About Pathologist Section (Factual, Calm Navy Card)
    ========================================================================== */
 
 .doctor-card {
@@ -573,7 +502,7 @@ button {
   font-size: 1rem;
   font-weight: 700;
   color: var(--on-dark-muted);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.45rem;
 }
 
 .doctor-card__name {
@@ -588,11 +517,9 @@ button {
 .doctor-facts {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
-  padding: 1.25rem 0;
+  gap: 1.15rem;
+  padding-top: 1.25rem;
   border-top: 1px solid hsla(213, 35%, 85%, 0.24);
-  border-bottom: 1px solid hsla(213, 35%, 85%, 0.24);
-  margin-bottom: 1.5rem;
 }
 
 .doctor-fact__label {
@@ -609,62 +536,19 @@ button {
   line-height: 1.45;
 }
 
-.doctor-card__cta-text {
-  font-size: 1.15rem;
-  color: var(--on-dark-muted);
-  margin-bottom: 1.25rem;
-}
-
-.doctor-card__actions {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-}
-
-.btn--light {
-  background-color: #ffffff;
-  color: var(--navy);
-}
-
-.btn--light:hover {
-  background-color: var(--navy-soft);
-}
-
 /* ==========================================================================
-   Footer
+   Minimal Footer
    ========================================================================== */
 
 .site-footer {
   background-color: var(--bg-warm);
   border-top: 1px solid var(--border);
-  padding: 2.25rem 0 6.5rem; /* Extra bottom space on mobile for sticky bar */
-}
-
-.footer__inner {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-.footer__name {
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
-  font-weight: 600;
-  color: var(--navy);
-  margin-bottom: 0.35rem;
-}
-
-.footer__text {
-  font-size: 1.05rem;
-  color: var(--ink-muted);
-  line-height: 1.6;
+  padding: 1.75rem 0 6.25rem; /* Extra bottom clearance on mobile for sticky bar */
 }
 
 .footer__copy {
   font-size: 1rem;
   color: var(--ink-muted);
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
 }
 
 /* ==========================================================================
@@ -680,16 +564,16 @@ button {
   background-color: #ffffff;
   border-top: 1px solid var(--border-strong);
   box-shadow: var(--shadow-bar);
-  padding: 0.65rem 0.9rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
+  padding: 0.65rem 0.85rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
   display: grid;
-  grid-template-columns: 1fr 1.35fr;
-  gap: 0.65rem;
+  grid-template-columns: 0.9fr 1.45fr;
+  gap: 0.6rem;
 }
 
 .mobile-bar .btn {
   min-height: 54px;
-  padding: 0.75rem 0.85rem;
-  font-size: 1.02rem;
+  padding: 0.7rem 0.75rem;
+  font-size: 0.98rem;
   white-space: nowrap;
   border-radius: var(--radius-sm);
 }
@@ -742,7 +626,7 @@ button {
   }
 
   .hero {
-    padding: 3.75rem 0 3.5rem;
+    padding: 3.5rem 0 3.25rem;
   }
 
   .hero__actions {
@@ -751,13 +635,8 @@ button {
     align-items: center;
   }
 
-  .quick-strip {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.15rem;
-  }
-
   .section {
-    padding: 3.75rem 0;
+    padding: 3.5rem 0;
   }
 
   .hours-card {
@@ -774,21 +653,14 @@ button {
     padding: 2rem;
   }
 
-  .address-card__actions {
-    flex-direction: column;
-  }
-
-  .address-card__actions .btn {
-    width: 100%;
-  }
-
   .map-card iframe {
     flex: 1 1 auto;
-    min-height: 360px;
+    height: 100%;
+    min-height: 380px;
   }
 
   .doctor-card {
-    padding: 2.75rem;
+    padding: 2.5rem 2.75rem;
   }
 
   .doctor-facts {
@@ -796,17 +668,12 @@ button {
     gap: 1.5rem;
   }
 
-  .doctor-card__actions {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-
   .mobile-bar {
     display: none;
   }
 
   .site-footer {
-    padding: 2.75rem 0 2.75rem;
+    padding: 2rem 0;
   }
 
   .toast {

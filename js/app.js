@@ -1,7 +1,7 @@
 /**
  * Dr. Wilson Pathology Lab — Minimal MVP Interactions
- * - Syncs all Call and WhatsApp booking links from js/data.js
- * - Displays live Mumbai (IST) Open / Closed status in the Opening Hours section
+ * - Syncs Call, WhatsApp, Google Maps links, and timings from js/data.js
+ * - Displays live Mumbai (IST) Open / Closed status derived dynamically from js/data.js
  * - Handles Copy Address feedback
  */
 
@@ -24,10 +24,21 @@
     }, 3200);
   }
 
-  function syncContactLinks() {
+  function formatTime12Hour(hour24, minute) {
+    const suffix = hour24 >= 12 ? 'PM' : 'AM';
+    const hour12 = hour24 % 12 || 12;
+    const minStr = String(minute || 0).padStart(2, '0');
+    return `${hour12}:${minStr} ${suffix}`;
+  }
+
+  function syncClinicData() {
     const whatsappHref =
       `https://wa.me/${DATA.whatsappNumber}?text=` +
       encodeURIComponent(DATA.whatsappBookingMessage);
+
+    const openTimeText = formatTime12Hour(DATA.hours.openHour, DATA.hours.openMinute);
+    const closeTimeText = formatTime12Hour(DATA.hours.closeHour, DATA.hours.closeMinute);
+    const timeRangeText = `${openTimeText} – ${closeTimeText}`;
 
     document.querySelectorAll('[data-call-link]').forEach((el) => {
       el.setAttribute('href', `tel:${DATA.phoneHref}`);
@@ -41,6 +52,26 @@
       el.setAttribute('href', whatsappHref);
       el.setAttribute('target', '_blank');
       el.setAttribute('rel', 'noopener noreferrer');
+    });
+
+    document.querySelectorAll('[data-maps-link]').forEach((el) => {
+      el.setAttribute('href', DATA.mapsUrl);
+    });
+
+    document.querySelectorAll('[data-hours-days]').forEach((el) => {
+      el.textContent = DATA.hours.daysLabel;
+    });
+
+    document.querySelectorAll('[data-hours-time]').forEach((el) => {
+      el.textContent = timeRangeText;
+    });
+
+    document.querySelectorAll('[data-sunday-label]').forEach((el) => {
+      el.textContent = DATA.hours.sundayLabel;
+    });
+
+    document.querySelectorAll('[data-sunday-status]').forEach((el) => {
+      el.textContent = DATA.hours.sundayStatus;
     });
   }
 
@@ -66,29 +97,32 @@
     return { day, hour, minute };
   }
 
-  function updateClinicStatus() {
+  function updateLabStatus() {
     const badge = document.getElementById('live-status-badge');
     if (!badge) return;
 
     const { day, hour, minute } = getMumbaiTime();
     const currentMinutes = hour * 60 + minute;
-    const openMinutes = DATA.hours.openHour * 60;
-    const closeMinutes = DATA.hours.closeHour * 60;
+    const openMinutes = DATA.hours.openHour * 60 + (DATA.hours.openMinute || 0);
+    const closeMinutes = DATA.hours.closeHour * 60 + (DATA.hours.closeMinute || 0);
     const isClosedDay = DATA.hours.closedDays.includes(day);
     const isOpen = !isClosedDay && currentMinutes >= openMinutes && currentMinutes < closeMinutes;
+
+    const openTimeText = formatTime12Hour(DATA.hours.openHour, DATA.hours.openMinute);
+    const closeTimeText = formatTime12Hour(DATA.hours.closeHour, DATA.hours.closeMinute);
 
     badge.classList.toggle('is-open', isOpen);
     badge.classList.toggle('is-closed', !isOpen);
 
     if (isOpen) {
-      badge.textContent = 'Open Now · Closes at 7:00 PM';
+      badge.textContent = `Open Now · Closes at ${closeTimeText}`;
     } else if (isClosedDay) {
-      badge.textContent = 'Closed Today (Sunday) · Opens Monday at 8:00 AM';
+      badge.textContent = `Closed Today (Sunday) · Opens Monday at ${openTimeText}`;
     } else if (currentMinutes < openMinutes) {
-      badge.textContent = 'Closed Now · Opens Today at 8:00 AM';
+      badge.textContent = `Closed Now · Opens Today at ${openTimeText}`;
     } else {
       const nextDay = day === 6 ? 'Monday' : 'Tomorrow';
-      badge.textContent = `Closed Now · Opens ${nextDay} at 8:00 AM`;
+      badge.textContent = `Closed Now · Opens ${nextDay} at ${openTimeText}`;
     }
   }
 
@@ -100,7 +134,7 @@
       const fullText = `${DATA.name}, ${DATA.fullAddress}`;
       try {
         await navigator.clipboard.writeText(fullText);
-        showToast('Clinic address copied');
+        showToast('Lab address copied');
       } catch (_err) {
         showToast(DATA.fullAddress);
       }
@@ -113,9 +147,9 @@
       yearEl.textContent = String(new Date().getFullYear());
     }
 
-    syncContactLinks();
-    updateClinicStatus();
-    setInterval(updateClinicStatus, 60000);
+    syncClinicData();
+    updateLabStatus();
+    setInterval(updateLabStatus, 60000);
     initCopyAddress();
   }
 

@@ -1,45 +1,38 @@
-# Dr. Wilson Menezes Pathology Lab — Website
+# Dr. Wilson Pathology Lab — Website
 
-Official website for **Dr. Wilson Menezes Pathology Lab** in Mahim West, Mumbai. Built with clean semantic HTML5, bespoke Vanilla CSS (*Warm Clinical Heritage* design system), and modular Vanilla JavaScript with zero build dependencies.
+Official website for **Dr. Wilson Pathology Lab** in Garden Colony, Mahim, Mumbai — led by **Dr. Wilson Menezes** (M.D. Pathology, TNMC Mumbai).
+
+Built as a fast, senior-friendly, mobile-first static website using plain HTML, CSS, and JavaScript with zero build dependencies.
 
 ## Features
 
-- **Diagnostic Test Directory & Live Search** — Searchable catalogue across Haematology, Biochemistry, Histopathology, Cytology & FNAC, Clinical Pathology, and Hormones & Serology.
-- **Multi-Test Selection Tray** — Patients can select individual tests or preventive panels and carry them straight into the booking form or WhatsApp inquiry.
-- **Preventive Health Checkup Packages** — Essential Annual, Senior Citizen Comprehensive, Diabetes & Heart Care, and Women's Wellness & Thyroid panels.
-- **Doctor Credentials & Legacy** — Highlights Dr. Wilson Menezes's M.D. (Pathology) from Topiwala National Medical College (1985), First Rank in Mumbai University, MMC Reg. No. 49541, and 40+ years of practice.
-- **Patient Preparation & Fasting Guide** — Expandable, print-friendly preparation instructions for fasting blood work, urine/stool samples, FNAC visits, and biopsy submissions.
-- **Home Sample Collection & Appointment Request** — Context-aware booking form with validation, Sunday closure check, pre-formatted WhatsApp booking link, and printable summary card.
-- **Mahim West Location & Live IST Clinic Status** — Live open/closed indicator computed in Mumbai IST, interactive map embed, Google Maps directions, and one-click address copy.
+- **Senior-friendly & mobile-first:** Large, high-contrast typography (`19px` base), clear touch targets, and a sticky mobile bottom bar (`Call Lab` | `Book on WhatsApp`).
+- **WhatsApp appointment booking & direct calling:** Every booking button opens WhatsApp with a pre-filled message; every call button dials the lab directly.
+- **Live Mumbai (IST) timings:** Displays opening hours and automatically computes whether the lab is currently open or closed in `Asia/Kolkata` time.
+- **Address & Google Maps:** Confirmed Garden Colony, Mahim address with an embedded Google Map, one-tap Google Maps directions, and Copy Address button.
 
 ## Project Structure
 
 ```
 .
-├── index.html
+├── index.html       # Semantic single-page layout
 ├── css/
-│   └── styles.css
-├── js/
-│   ├── data.js          # Clinic details, test catalogue, packages & prep guides
-│   └── app.js           # Interactive search, filters, booking & IST status
-└── assets/
-    └── images/
-        ├── hero-lab.jpg
-        ├── histopathology-craft.jpg
-        └── clinic-interior.jpg
+│   └── styles.css   # Warm porcelain + classic navy + WhatsApp green design system
+└── js/
+    ├── data.js      # Single configuration file (phone, WhatsApp, timings, address)
+    └── app.js       # Syncs links/timings from data.js, IST status, Copy Address
 ```
 
-## Customizing Clinic Details
+## Updating Lab Details
 
-- **Update tests, packages, timings, or phone/WhatsApp number:** Edit [`js/data.js`](js/data.js) (and update the corresponding links in [`index.html`](index.html) if the phone number changes).
-- **Add Dr. Wilson Menezes's personal portrait:** Replace `assets/images/histopathology-craft.jpg` or update the `<img>` inside the `#about` section of [`index.html`](index.html).
+Edit [`js/data.js`](js/data.js) to update the phone number, WhatsApp number, opening hours, or address (and update the corresponding static fallback text/JSON-LD in [`index.html`](index.html)).
 
 ## Local Preview & Deployment
 
-Run locally with any static file server:
+Run locally with any static server:
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Because this is a zero-build static site, it can be deployed directly via **GitHub Pages** (Settings → Pages → Deploy from `main` branch root), **Netlify**, or **Vercel**.
+Deploy directly via **GitHub Pages**, **Cloudflare Pages**, or **Vercel** from the `main` branch root.
