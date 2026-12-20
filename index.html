@@ -68,12 +68,16 @@
   <header class="site-header" id="site-header">
     <div class="container header__inner">
       <a href="#top" class="brand" id="brand-home-link">
-        <span class="brand__name">Dr. Wilson Pathology Lab</span>
-        <span class="brand__sub">Mahim, Mumbai</span>
+        <span class="brand__mark" aria-hidden="true">WM</span>
+        <span class="brand__text">
+          <span class="brand__name">Dr. Wilson Pathology Lab</span>
+          <span class="brand__sub">Mahim, Mumbai</span>
+        </span>
       </a>
 
       <nav class="header__nav" aria-label="Primary navigation">
         <a href="#hours" class="nav-link" id="nav-hours">Timings</a>
+        <a href="#how-to-visit" class="nav-link" id="nav-steps">How to Visit</a>
         <a href="#location" class="nav-link" id="nav-location">Address</a>
         <a href="#about" class="nav-link" id="nav-about">About</a>
         <a href="tel:+918080365359" class="btn btn--navy btn--sm" id="header-call-btn" data-call-link>
@@ -87,15 +91,16 @@
   </header>
 
   <main id="main-content">
-    <!-- Hero Section -->
+    <!-- Balanced 2-Column Hero: Intro + Authoritative Opening Hours Card -->
     <section class="hero" id="top" aria-labelledby="hero-heading">
-      <div class="container">
-        <div class="hero__card">
+      <div class="container hero__grid">
+        <div class="hero__intro">
+          <span class="hero__eyebrow">Pathology Lab · Mahim, Mumbai</span>
           <h1 class="hero__title" id="hero-heading">
             Dr. Wilson Pathology Lab
           </h1>
           <p class="hero__lead">
-            <strong>Dr. Wilson Menezes</strong>, M.D. (Pathology) · Garden Colony, Mahim, Mumbai
+            Led by <strong>Dr. Wilson Menezes</strong>, M.D. (Pathology), in Garden Colony, Mahim.
           </p>
 
           <div class="hero__actions">
@@ -120,40 +125,81 @@
           </div>
 
           <p class="hero__note">
-            <strong>Walk-ins welcome.</strong> Tap <strong>Book on WhatsApp</strong>
-            to message us directly or send a photo of your recommended tests.
+            <strong>Walk-ins welcome.</strong> Tap <strong>Book on WhatsApp</strong> to message
+            us directly or send a photo of your recommended tests.
           </p>
         </div>
+
+        <!-- When We Are Open Card -->
+        <aside class="hours-card" id="hours" aria-labelledby="hours-heading">
+          <div class="hours-card__head">
+            <h2 class="hours-card__title" id="hours-heading">When We Are Open</h2>
+            <svg class="hours-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <polyline points="12 7 12 12 15.5 14" />
+            </svg>
+          </div>
+
+          <div class="hours-card__body">
+            <div class="status-pill is-open" id="live-status-badge" aria-live="polite">
+              Open Monday – Saturday · 8:00 AM – 7:00 PM
+            </div>
+
+            <div class="hours-list">
+              <div class="hours-row">
+                <span class="hours-row__day" data-hours-days>Monday – Saturday</span>
+                <span class="hours-row__time tabular-nums" data-hours-time>8:00 AM – 7:00 PM</span>
+              </div>
+              <div class="hours-row">
+                <span class="hours-row__day" data-sunday-label>Sunday</span>
+                <span class="hours-row__time hours-row__time--closed" data-sunday-status>Closed</span>
+              </div>
+            </div>
+
+            <p class="hours-card__note">
+              Unsure whether you need to fast before your blood test? Message us on WhatsApp or
+              call the lab before visiting.
+            </p>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <!-- When We Are Open -->
-    <section class="section" id="hours" aria-labelledby="hours-heading">
+    <!-- How to Visit (Clean 3-Step Guide) -->
+    <section class="section" id="how-to-visit" aria-labelledby="steps-heading">
       <div class="container">
         <div class="section__header">
-          <h2 class="section__title" id="hours-heading">When We Are Open</h2>
+          <span class="section__eyebrow">Visiting the Lab</span>
+          <h2 class="section__title" id="steps-heading">How to Book or Visit</h2>
         </div>
 
-        <div class="hours-card">
-          <div class="status-pill is-open" id="live-status-badge" aria-live="polite">
-            Open Monday – Saturday · 8:00 AM – 7:00 PM
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-card__num" aria-hidden="true">01</span>
+            <h3 class="step-card__title">Message or Call</h3>
+            <p class="step-card__text">
+              Send a photo of your recommended tests on WhatsApp, or call us to ask about fasting
+              and timing before you come.
+            </p>
           </div>
 
-          <div class="hours-list">
-            <div class="hours-row">
-              <span class="hours-row__day" data-hours-days>Monday – Saturday</span>
-              <span class="hours-row__time tabular-nums" data-hours-time>8:00 AM – 7:00 PM</span>
-            </div>
-            <div class="hours-row">
-              <span class="hours-row__day" data-sunday-label>Sunday</span>
-              <span class="hours-row__time hours-row__time--closed" data-sunday-status>Closed</span>
-            </div>
+          <div class="step-card">
+            <span class="step-card__num" aria-hidden="true">02</span>
+            <h3 class="step-card__title">Visit Our Mahim Lab</h3>
+            <p class="step-card__text">
+              Walk into C/1, Garden Colony on Sukhawale Waghre Road during opening hours for
+              sample collection.
+            </p>
           </div>
 
-          <p class="hours-card__note">
-            Not sure if you need to fast before your blood test? Message us on WhatsApp or call
-            the lab before visiting.
-          </p>
+          <div class="step-card">
+            <span class="step-card__num" aria-hidden="true">03</span>
+            <h3 class="step-card__title">Pathologist-Led Care</h3>
+            <p class="step-card__text">
+              Backed by Dr. Wilson Menezes (M.D. Pathology) with over 35 years of dependable
+              practice in Mahim.
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -162,31 +208,51 @@
     <section class="section section--tint" id="location" aria-labelledby="location-heading">
       <div class="container">
         <div class="section__header">
+          <span class="section__eyebrow">Find Us in Mahim</span>
           <h2 class="section__title" id="location-heading">Address &amp; Directions</h2>
         </div>
 
         <div class="location-grid">
           <div class="address-card">
             <div>
-              <span class="address-card__label">Lab Address</span>
-              <address class="address-card__lines">
-                <strong>Dr. Wilson Pathology Lab</strong>
-                C/1, Garden Colony,<br />
-                Sukhawale Waghre Road,<br />
-                Mahim, Mumbai 400016
-              </address>
+              <div class="info-group">
+                <span class="info-group__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 21s-7-5.686-7-11a7 7 0 1 1 14 0c0 5.314-7 11-7 11Z" />
+                    <circle cx="12" cy="10" r="2.5" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="address-card__label">Lab Address</span>
+                  <address class="address-card__lines">
+                    <strong>Dr. Wilson Pathology Lab</strong>
+                    C/1, Garden Colony,<br />
+                    Sukhawale Waghre Road,<br />
+                    Mahim, Mumbai 400016
+                  </address>
+                </div>
+              </div>
 
               <div class="address-card__phone">
-                <span class="address-card__label">Phone &amp; WhatsApp</span>
-                <a
-                  href="tel:+918080365359"
-                  class="phone-link-large tabular-nums"
-                  id="location-phone-link"
-                  data-call-link
-                  data-phone-text
-                >
-                  +91 80803 65359
-                </a>
+                <div class="info-group">
+                  <span class="info-group__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z" />
+                    </svg>
+                  </span>
+                  <div>
+                    <span class="address-card__label">Phone &amp; WhatsApp</span>
+                    <a
+                      href="tel:+918080365359"
+                      class="phone-link-large tabular-nums"
+                      id="location-phone-link"
+                      data-call-link
+                      data-phone-text
+                    >
+                      +91 80803 65359
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -229,10 +295,15 @@
     <section class="section" id="about" aria-labelledby="about-heading">
       <div class="container">
         <div class="doctor-card">
-          <span class="doctor-card__kicker">About the Pathologist</span>
-          <h2 class="doctor-card__name" id="about-heading">
-            Dr. Wilson Menezes
-          </h2>
+          <div class="doctor-card__top">
+            <div>
+              <span class="doctor-card__kicker">About the Pathologist</span>
+              <h2 class="doctor-card__name" id="about-heading">
+                Dr. Wilson Menezes
+              </h2>
+            </div>
+            <span class="doctor-card__seal" aria-hidden="true">WM</span>
+          </div>
 
           <dl class="doctor-facts">
             <div>
@@ -253,11 +324,12 @@
     </section>
   </main>
 
-  <!-- Minimal Footer -->
+  <!-- Grounded Footer -->
   <footer class="site-footer">
-    <div class="container">
+    <div class="container footer__inner">
+      <span class="footer__brand">Dr. Wilson Pathology Lab</span>
       <p class="footer__copy">
-        &copy; <span id="current-year">2026</span> Dr. Wilson Pathology Lab · Mahim, Mumbai
+        &copy; <span id="current-year">2026</span> · Garden Colony, Mahim, Mumbai 400016
       </p>
     </div>
   </footer>
