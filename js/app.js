@@ -141,6 +141,16 @@
     });
   }
 
+  function initHeaderScroll() {
+    const header = document.getElementById('site-header');
+    if (!header) return;
+    const toggle = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 12);
+    };
+    toggle();
+    window.addEventListener('scroll', toggle, { passive: true });
+  }
+
   function init() {
     const yearEl = document.getElementById('current-year');
     if (yearEl) {
@@ -151,6 +161,7 @@
     updateLabStatus();
     setInterval(updateLabStatus, 60000);
     initCopyAddress();
+    initHeaderScroll();
   }
 
   document.addEventListener('DOMContentLoaded', init);
