@@ -18,13 +18,14 @@ window.CLINIC_DATA = {
 
   // Confirmed lab address
   addressLines: [
-    'C/1, Garden Colony,',
-    'Sukhawale Waghre Road,',
-    'Mahim, Mumbai 400016',
+    'Shop No. C 1, Garden Colony,',
+    'Soonawala Agiary Marg, Behind Canossa High School,',
+    'Mahim West, Mumbai, Maharashtra 400016',
   ],
-  fullAddress: 'C/1, Garden Colony, Sukhawale Waghre Road, Mahim, Mumbai 400016',
+  fullAddress:
+    'Shop No. C 1, Garden Colony, Soonawala Agiary Marg, Behind Canossa High School, Mahim West, Mumbai, Maharashtra 400016, India',
   mapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=C%2F1,+Garden+Colony,+Sukhawale+Waghre+Road,+Mahim,+Mumbai+400016',
+    'https://www.google.com/maps/search/?api=1&query=Shop+No.+C+1,+Garden+Colony,+Soonawala+Agiary+Marg,+Behind+Canossa+High+School,+Mahim+West,+Mumbai,+Maharashtra+400016,+India',
 
   // Opening hours (IST) — supports half-hour times via openMinute / closeMinute
   hours: {
